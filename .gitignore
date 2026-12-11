@@ -1,0 +1,36 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Generated data and vector databases
+Data/processed/*
+Data/chunk_data/*
+Data/embedded_data/*
+Data/qdrant_db/
+Rag/qdrant_db/
+
+# Confidential source documents
+Data/raw_data/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
