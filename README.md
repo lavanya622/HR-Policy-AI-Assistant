@@ -1,68 +1,30 @@
 # HR Policy AI Assistant
 
-An AI-powered HR Policy Assistant that helps users understand and retrieve information from HR policy documents using **Retrieval-Augmented Generation (RAG)**, **Google Gemini**, and **Semantic Search**.
+An intelligent AI-powered HR Policy Assistant built using **Retrieval-Augmented Generation (RAG)**, **Google Gemini**, **LangChain**, **Hugging Face**, and **Qdrant**.
 
-The application allows users to ask questions in natural language and receive context-based answers from the available HR policy documents.
+This application enables users to interact with HR policy documents through natural language questions and receive relevant, context-based answers using semantic search and generative AI.
 
 ---
 
 ## Project Overview
 
-Understanding HR policies can be time-consuming, especially when information is spread across multiple documents.
+HR policies often contain important information about employee benefits, leave policies, attendance, working hours, and other organizational rules. Finding specific information in lengthy documents can be time-consuming.
 
-The **HR Policy AI Assistant** simplifies this process by combining document processing, vector-based semantic search, and a Large Language Model (LLM).
+The **HR Policy AI Assistant** simplifies this process by combining semantic search with a Large Language Model (LLM).
 
-Users can ask HR-related questions, and the system retrieves relevant information from the indexed policy documents before generating an answer using Google Gemini.
+Users can ask questions in natural language. The application retrieves relevant information from HR policy documents using vector similarity search and uses Google Gemini to generate clear and meaningful answers.
 
-### Key Highlights
+## Key Features
 
-- AI-powered HR policy question answering.
-- Retrieval-Augmented Generation (RAG) architecture.
-- Semantic search for retrieving relevant policy information.
-- Google Gemini integration for answer generation.
-- Vector database integration using Qdrant.
-- Natural language interaction through a Streamlit interface.
-- Context-based responses to reduce unsupported answers.
-
----
-
-## Architecture
-
-The project follows a Retrieval-Augmented Generation (RAG) workflow.
-
-```text
-        HR Policy Documents
-                 |
-                 v
-          Document Loading
-                 |
-                 v
-          Text Chunking
-                 |
-                 v
-          Text Embeddings
-                 |
-                 v
-         Qdrant Vector Store
-                 |
-                 v
-          User Question
-                 |
-                 v
-          Semantic Search
-                 |
-                 v
-       Relevant Policy Context
-                 |
-                 v
-           Google Gemini
-                 |
-                 v
-         Generated Answer
-                 |
-                 v
-         Streamlit Interface
-```
+- **AI-Powered Question Answering:** Ask HR-related questions in natural language.
+- **Retrieval-Augmented Generation (RAG):** Generates answers using retrieved HR policy context.
+- **Semantic Search:** Finds relevant information based on the meaning of a question.
+- **Google Gemini Integration:** Uses Gemini for AI-powered response generation.
+- **Qdrant Vector Database:** Stores and retrieves document embeddings.
+- **Hugging Face Embeddings:** Converts text into vector representations.
+- **Interactive Streamlit Interface:** Provides a user-friendly chat experience.
+- **Chat Sessions:** Supports multiple conversations and chat history during an application session.
+- **PDF Source References:** Displays relevant source page numbers with answers.
 
 ---
 
@@ -71,13 +33,21 @@ The project follows a Retrieval-Augmented Generation (RAG) workflow.
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | User interface |
-| LangChain | LLM and RAG integration |
-| Google Gemini | AI-powered answer generation |
-| Hugging Face | Text embedding models |
-| Sentence Transformers | Semantic text embeddings |
+| Streamlit | Interactive user interface |
+| LangChain | RAG and LLM integration |
+| Google Gemini | AI response generation |
+| Hugging Face | Embedding integration |
+| Sentence Transformers | Text embedding generation |
 | Qdrant | Vector database |
-| Python-dotenv | Environment variable management |
+| PyPDF | PDF document loading |
+
+### Embedding Model
+
+`sentence-transformers/all-MiniLM-L6-v2`
+
+### Language Model
+
+`gemini-3.5-flash-lite`
 
 ---
 
@@ -98,13 +68,51 @@ HR_POLICY/
 │   ├── embedding.py
 │   ├── store_vectors.py
 │   └── check_db.py
-
+│
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-*Note: Data directories may need to be created locally. Generated databases and private HR documents are not included in the public repository.*
+---
+
+## System Architecture
+
+The application follows a Retrieval-Augmented Generation (RAG) workflow.
+
+```text
+       User HR Policy Documents
+                  |
+                  v
+          PDF Document Loading
+                  |
+                  v
+             Text Chunking
+                  |
+                  v
+          Embedding Generation
+                  |
+                  v
+          Qdrant Vector Storage
+                  |
+                  v
+            User Question
+                  |
+                  v
+             Semantic Search
+                  |
+                  v
+         Relevant Policy Context
+                  |
+                  v
+            Google Gemini
+                  |
+                  v
+          AI-Generated Answer
+                  |
+                  v
+          Streamlit Chat Interface
+```
 
 ---
 
@@ -116,7 +124,7 @@ HR_POLICY/
 git clone https://github.com/lavanya622/HR-Policy-AI-Assistant.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the Project
 
 ```bash
 cd HR-Policy-AI-Assistant
@@ -128,14 +136,16 @@ cd HR-Policy-AI-Assistant
 python -m venv venv
 ```
 
-Activate the environment:
+Activate the environment.
 
 **Windows:**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **Linux / macOS:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -148,59 +158,105 @@ pip install -r requirements.txt
 
 ### 5. Configure Google Gemini API Key
 
-The project uses Google Gemini for AI-powered response generation.
+The application requires a Google Gemini API key for AI-powered answer generation.
 
 1. Visit [Google AI Studio](https://aistudio.google.com/).
-2. Generate your own Google Gemini API key.
+2. Generate your own API key.
 3. Create a `.env` file in the project root directory.
-4. Add the following configuration:
+4. Add your API key:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key_here
 ```
 
-**Important:** Never upload your actual `.env` file or API key to GitHub. The `.env.example` file is provided as a configuration template.
+**Security Note:** Never upload your actual `.env` file or API key to GitHub. Each user must configure their own API key.
 
 ---
 
-## Running the Application
+## Prepare Your Own HR Policy Documents
 
-### Step 1: Prepare the HR Policy Documents
+This repository contains the application source code. HR policy PDFs and generated vector database files are not included.
 
-Place your permitted HR policy documents in the appropriate raw-data directory.
+Users must provide their own HR policy documents.
 
-### Step 2: Process the Documents
+Create the following folder structure in the project root:
 
-Run the document-processing scripts from the project root in the appropriate order:
+```text
+HR_POLICY/
+│
+└── Data/
+    ├── raw_data/
+    ├── processed/
+    ├── chunk_data/
+    └── embedded_data/
+```
+
+Place your HR policy PDF files inside:
+
+```text
+Data/raw_data/
+```
+
+The application processing scripts will generate the required processed documents, text chunks, and embeddings.
+
+---
+
+## Run the Application
+
+Run the following commands from the project root directory.
+
+### Step 1: Load PDF Documents
 
 ```bash
 python Rag/Data_loader.py
+```
+
+Extracts text and metadata from PDF documents and saves the processed content.
+
+### Step 2: Split Documents into Chunks
+
+```bash
 python Rag/chunking.py
+```
+
+Splits extracted document content into smaller text chunks.
+
+### Step 3: Generate Embeddings
+
+```bash
 python Rag/embedding.py
+```
+
+Uses the Hugging Face Sentence Transformer model to generate vector embeddings.
+
+### Step 4: Store Vectors in Qdrant
+
+```bash
 python Rag/store_vectors.py
 ```
 
-These scripts support the document preparation and vector storage workflow. Ensure that the required input documents and database configuration are available.
+Stores the generated embeddings and associated document content in the local Qdrant vector database.
 
-### Step 3: Launch the Application
+### Step 5: Launch the Streamlit Application
 
 ```bash
 streamlit run Rag/app.py
 ```
 
-The Streamlit application will open in your browser.
+Open the local URL displayed in the terminal to access the HR Policy AI Assistant.
 
 ---
 
-## How It Works
+## How the Application Works
 
-1. **Document Loading:** HR policy documents are loaded for processing.
-2. **Text Chunking:** Document content is divided into smaller text segments.
-3. **Embedding Generation:** Text segments are converted into numerical vector representations.
-4. **Vector Storage:** Embeddings are stored in the Qdrant vector database.
-5. **Semantic Search:** When a user asks a question, relevant policy information is retrieved.
-6. **Answer Generation:** Retrieved context is passed to Google Gemini.
-7. **Response Display:** The generated answer is presented through the Streamlit application.
+1. **Document Loading:** Reads HR policy PDF documents and extracts their content.
+2. **Text Chunking:** Splits the extracted content into manageable text segments.
+3. **Embedding Generation:** Converts text chunks into numerical vector representations.
+4. **Vector Storage:** Stores embeddings and document information in Qdrant.
+5. **Semantic Retrieval:** Converts the user's question into an embedding and retrieves the most relevant document chunks.
+6. **Context Preparation:** Combines retrieved information into context for the language model.
+7. **AI Response Generation:** Google Gemini generates an answer using the retrieved HR policy context.
+8. **Answer Presentation:** Streamlit displays the response and available PDF source page references.
 
 ---
 
@@ -208,42 +264,42 @@ The Streamlit application will open in your browser.
 
 Users can ask questions such as:
 
-- What is the leave policy?
+- How many annual leaves can an employee take?
+- What is the maximum accumulation limit for Earned Leave?
+- What are the maternity leave rules?
+- What are the employee retirement rules?
 - What is the employee attendance policy?
-- What are the company working hours?
-- What is the maternity leave policy?
-- What is the employee resignation procedure?
 
-*The answers depend on the information available in the loaded HR policy documents.*
+Answers depend on the HR policy documents provided by the user.
 
 ---
 
-## Security and Privacy
+## Important Notes
 
-- Keep API keys in environment variables.
-- Never commit `.env` files to GitHub.
-- Use your own Google Gemini API key.
-- Do not upload confidential employee information or private HR documents to a public repository.
-- Follow your organization's data privacy and security policies when processing HR documents.
+- This repository does not include HR policy documents or pre-generated embeddings.
+- Users must provide their own HR policy PDF files.
+- Users must generate their own Google Gemini API key.
+- The document processing and vector storage steps must be completed before using the application.
+- The generated answers depend on the content and quality of the uploaded HR policy documents.
+- Do not upload confidential employee information or private organizational documents to a public repository.
 
 ---
 
 ## Future Enhancements
 
 - Support for additional document formats.
-- Improved document retrieval and ranking.
-- Source references for generated answers.
-- Conversation history and chat memory.
-- User authentication and role-based access.
-- Enhanced user interface and deployment options.
+- Improved semantic retrieval and ranking.
+- More detailed source citations.
+- Persistent conversation history.
+- User authentication and access control.
+- Cloud deployment support.
 
 ---
 
 
-## License
 
-This project is intended for educational and demonstration purposes. Add an appropriate open-source license before permitting reuse or redistribution.
+**Project Repository:** [HR Policy AI Assistant](https://github.com/lavanya622/HR-Policy-AI-Assistant)
 
 ---
 
-**Built with Python, LangChain, Google Gemini, Hugging Face, Qdrant, and Streamlit.**
+*Developed using Python, Retrieval-Augmented Generation, Google Gemini, LangChain, Hugging Face, Qdrant, and Streamlit.*
